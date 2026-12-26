@@ -50,9 +50,9 @@ function localModerationFallback(text) {
 }
 
 export async function moderateMessage(text) {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  const apiKey = process.env.GROQ_API_KEY?.trim();
   if (!apiKey) {
-    console.warn('Moderation fallback: GEMINI_API_KEY not configured, using local rules.');
+    console.warn('Moderation fallback: GROQ_API_KEY not configured, using local rules.');
     return localModerationFallback(text);
   }
 
@@ -60,33 +60,31 @@ export async function moderateMessage(text) {
   const timeout = setTimeout(() => controller.abort(), 8000);
 
   try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
-          contents: [
-            {
-              role: 'user',
-              parts: [{ text: `${MODERATION_PROMPT}\n\nMessage: "${text}"` }],
-            },
-          ],
-          generationConfig: {
-            responseMimeType: 'application/json',
-          },
-        }),
-      }
-    );
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      signal: controller.signal,
+      body: JSON.stringify({
+        model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
+        messages: [
+          { role: 'system', content: MODERATION_PROMPT },
+          { role: 'user', content: `Message: "${text}"` },
+        ],
+        response_format: { type: 'json_object' },
+        temperature: 0,
+      }),
+    });
 
     if (!response.ok) {
-      console.warn(`Gemini moderation HTTP ${response.status}; using local fallback.`);
+      console.warn(`Groq moderation HTTP ${response.status}; using local fallback.`);
       return localModerationFallback(text);
     }
 
     const data = await response.json().catch(() => null);
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    const rawText = data?.choices?.[0]?.message?.content?.trim();
     const parsed = JSON.parse(rawText);
 
     if (typeof parsed?.approved !== 'boolean') {
