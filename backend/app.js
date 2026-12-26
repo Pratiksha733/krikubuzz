@@ -5,6 +5,7 @@ import authRoutes from './routes/authRoutes.js';
 import matchRoutes from './routes/matchRoutes.js';
 import aiRoutes from './routes/aiRoutes.js';
 import openCricketRoutes from './routes/openCricketRoutes.js';
+import cricketDataRoutes from './routes/cricketDataRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -46,6 +47,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/matches', matchRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/opencricket', openCricketRoutes);
+app.use('/api/cricketdata', cricketDataRoutes);
 
 // 404 & Centralized Error Handling
 app.use(notFoundHandler);
