@@ -1,0 +1,131 @@
+.kb-ai {
+  display: flex;
+  flex-direction: column;
+  height: 460px;
+  overflow: hidden;
+}
+
+.kb-ai__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.kb-ai__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.kb-ai__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background-color: var(--cricket-green-soft);
+  color: #4ade80;
+  display: grid;
+  place-items: center;
+}
+
+.kb-ai__title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.kb-ai__subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.kb-ai__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kb-ai__suggestions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+}
+
+.kb-ai__chip {
+  flex-shrink: 0;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.kb-ai__chip:hover {
+  border-color: var(--cricket-green);
+  color: var(--text-primary);
+}
+
+.kb-ai__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kb-ai__msg {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  max-width: 88%;
+}
+
+.kb-ai__msg--assistant {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  align-self: flex-start;
+}
+
+.kb-ai__msg--user {
+  background-color: var(--cricket-green-soft);
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  align-self: flex-end;
+}
+
+.kb-ai__role {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.kb-ai__text {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.kb-ai__form {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+}
+
+.kb-ai__input {
+  flex: 1;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}

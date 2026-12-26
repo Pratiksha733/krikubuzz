@@ -1,0 +1,31 @@
+.kb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.kb-brand__svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+.kb-brand--lg .kb-brand__svg {
+  width: 40px;
+  height: 40px;
+}
+
+.kb-brand__text {
+  font-size: 1.15rem;
+}
+
+.kb-brand--lg .kb-brand__text {
+  font-size: 1.45rem;
+}
+
+.kb-brand__accent {
+  color: var(--cricket-green);
+}

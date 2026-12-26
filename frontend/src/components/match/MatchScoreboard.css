@@ -1,0 +1,241 @@
+.kb-scoreboard__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.kb-scoreboard__series {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.kb-scoreboard__meta {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.kb-scoreboard__badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.kb-scoreboard__teams {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.25rem 0;
+}
+
+.kb-scoreboard__batting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.kb-scoreboard__team-id {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.kb-scoreboard__avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.kb-scoreboard__avatar--sm {
+  width: 36px;
+  height: 36px;
+  font-size: 0.8rem;
+}
+
+.kb-scoreboard__team-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.kb-scoreboard__team-name--sm {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.kb-scoreboard__role {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.kb-scoreboard__score-block {
+  text-align: right;
+}
+
+.kb-scoreboard__runs {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.kb-scoreboard__overs {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.kb-scoreboard__bowling {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(41, 53, 72, 0.65);
+}
+
+.kb-scoreboard__target {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.kb-scoreboard__rrr {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.kb-scoreboard__over-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.kb-scoreboard__over-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.kb-scoreboard__over-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.kb-scoreboard__balls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.kb-ball-chip {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.kb-ball-chip--four {
+  background-color: var(--accent-boundary-soft);
+  border-color: var(--accent-boundary);
+  color: #93c5fd;
+}
+
+.kb-ball-chip--six {
+  background-color: var(--accent-six-soft);
+  border-color: var(--accent-six);
+  color: #d8b4fe;
+}
+
+.kb-ball-chip--wicket {
+  background-color: var(--accent-wicket-soft);
+  border-color: var(--accent-wicket);
+  color: #fca5a5;
+}
+
+.kb-scoreboard__batters {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.kb-batter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  font-size: 0.82rem;
+}
+
+.kb-batter-pill__name {
+  font-weight: 600;
+}
+
+.kb-batter-pill__stat {
+  color: var(--text-muted);
+}
+
+.kb-scoreboard__not-started {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.kb-scoreboard__vs {
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.kb-scoreboard__vs-sep {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.kb-scoreboard__sub {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .kb-scoreboard__score-block {
+    text-align: left;
+  }
+  .kb-scoreboard__runs {
+    font-size: 2rem;
+  }
+}

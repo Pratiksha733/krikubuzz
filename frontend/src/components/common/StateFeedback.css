@@ -1,0 +1,52 @@
+.kb-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-secondary);
+  border: 1px dashed var(--border-color);
+  gap: 0.5rem;
+}
+
+.kb-state--error {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.kb-state__icon {
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.kb-state__icon--error {
+  color: var(--accent-wicket);
+}
+
+.kb-state__spinner {
+  color: var(--cricket-green);
+  animation: kb-spin 0.9s linear infinite;
+}
+
+.kb-state__title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.kb-state__desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  max-width: 380px;
+}
+
+.kb-state__btn {
+  margin-top: 0.5rem;
+}
+
+@keyframes kb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

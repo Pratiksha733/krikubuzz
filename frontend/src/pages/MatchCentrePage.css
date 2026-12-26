@@ -1,0 +1,39 @@
+.kb-match-centre {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.kb-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  overflow-x: auto;
+}
+
+.kb-tab {
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.kb-tab:hover {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.kb-tab--active {
+  background-color: var(--cricket-green);
+  color: #ffffff;
+}
+
+.kb-match-centre__overview {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}

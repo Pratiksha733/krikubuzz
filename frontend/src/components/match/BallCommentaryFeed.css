@@ -1,0 +1,99 @@
+.kb-commentary__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kb-ball-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  border-left: 3px solid transparent;
+}
+
+.kb-ball-card--wicket {
+  border-left-color: var(--accent-wicket);
+}
+
+.kb-ball-card--six {
+  border-left-color: var(--accent-six);
+}
+
+.kb-ball-card--boundary {
+  border-left-color: var(--accent-boundary);
+}
+
+.kb-ball-card--extra {
+  border-left-color: var(--accent-warning);
+}
+
+.kb-ball-card__left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+  padding-top: 0.1rem;
+}
+
+.kb-ball-card__over {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-width: 36px;
+}
+
+.kb-ball-card__pill {
+  min-width: 30px;
+  height: 28px;
+  padding: 0 0.45rem;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.kb-ball-card__pill--dot {
+  color: var(--text-muted);
+}
+
+.kb-ball-card__pill--boundary {
+  background-color: var(--accent-boundary-soft);
+  color: #93c5fd;
+}
+
+.kb-ball-card__pill--six {
+  background-color: var(--accent-six-soft);
+  color: #d8b4fe;
+}
+
+.kb-ball-card__pill--wicket {
+  background-color: var(--accent-wicket-soft);
+  color: #fca5a5;
+}
+
+.kb-ball-card__pill--extra {
+  background-color: var(--accent-warning-soft);
+  color: #fcd34d;
+}
+
+.kb-ball-card__body {
+  flex: 1;
+}
+
+.kb-ball-card__desc {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.kb-ball-card__ai {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  color: #4ade80;
+  background-color: var(--cricket-green-soft);
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+}

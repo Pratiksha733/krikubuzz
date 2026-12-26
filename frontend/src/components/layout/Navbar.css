@@ -1,0 +1,108 @@
+.kb-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(7, 13, 25, 0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.kb-navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 1.5rem;
+}
+
+.kb-navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.kb-navbar__link {
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.kb-navbar__link:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+.kb-navbar__link--active {
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+}
+
+.kb-navbar__auth {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.kb-navbar__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+
+.kb-navbar__toggle:hover {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.kb-navbar__mobile {
+  display: none;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.kb-navbar__mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.kb-navbar__mobile-link {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.kb-navbar__mobile-link--active {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.kb-navbar__mobile-auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+@media (max-width: 820px) {
+  .kb-navbar__nav,
+  .kb-navbar__auth {
+    display: none;
+  }
+
+  .kb-navbar__toggle {
+    display: inline-flex;
+  }
+
+  .kb-navbar__mobile {
+    display: block;
+  }
+}

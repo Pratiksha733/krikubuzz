@@ -1,0 +1,28 @@
+.kb-card {
+  background-color: var(--bg-secondary);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.kb-card--elevated {
+  background-color: var(--bg-tertiary);
+  box-shadow: var(--shadow-md);
+}
+
+.kb-card--pad-none {
+  padding: 0;
+}
+
+.kb-card--pad-sm {
+  padding: 0.875rem;
+}
+
+.kb-card--pad-md {
+  padding: 1.25rem;
+}
+
+.kb-card--pad-lg {
+  padding: 1.75rem;
+}

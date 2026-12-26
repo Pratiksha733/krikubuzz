@@ -1,0 +1,127 @@
+.kb-pulse__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+.kb-pulse__chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.kb-pulse__card-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.kb-pulse__legend {
+  display: flex;
+  gap: 0.9rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.kb-pulse__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.kb-pulse__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.kb-pulse__dot--runs {
+  background-color: var(--cricket-green);
+}
+
+.kb-pulse__dot--wicket {
+  background-color: var(--accent-wicket);
+}
+
+.kb-pulse__bars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.65rem;
+  align-items: end;
+  height: 170px;
+}
+
+.kb-pulse__bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  gap: 0.35rem;
+}
+
+.kb-pulse__bar-val {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.kb-pulse__bar-track {
+  flex: 1;
+  width: 100%;
+  max-width: 36px;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.kb-pulse__bar-fill {
+  width: 100%;
+  background-color: var(--cricket-green);
+  border-radius: var(--radius-sm);
+  transition: height var(--transition-base);
+}
+
+.kb-pulse__bar-fill--wicket {
+  background: linear-gradient(180deg, var(--accent-wicket) 0%, var(--cricket-green) 45%);
+}
+
+.kb-pulse__bar-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.kb-pulse__stats {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.kb-pulse__stat {
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+}
+
+.kb-pulse__stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.kb-pulse__stat-value {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .kb-pulse__grid {
+    grid-template-columns: 1fr;
+  }
+}

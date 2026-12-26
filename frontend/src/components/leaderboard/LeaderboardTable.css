@@ -1,0 +1,141 @@
+.kb-lb-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.kb-podium {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.kb-podium__card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.kb-podium__card--1 {
+  border-color: rgba(245, 196, 81, 0.45);
+}
+
+.kb-podium__name {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.kb-podium__points {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cricket-green);
+}
+
+.kb-podium__meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.kb-leaderboard {
+  overflow: hidden;
+}
+
+.kb-leaderboard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.kb-leaderboard__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.kb-leaderboard__table-wrap {
+  overflow-x: auto;
+}
+
+.kb-leaderboard__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.kb-leaderboard__table th {
+  text-align: left;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.kb-leaderboard__table td {
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid rgba(41, 53, 72, 0.55);
+}
+
+.kb-leaderboard__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.kb-leaderboard__row--current {
+  background-color: var(--cricket-green-soft);
+}
+
+.kb-rank-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.kb-rank-badge--1 {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.kb-rank-badge--2 {
+  background-color: rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+}
+
+.kb-rank-badge--3 {
+  background-color: rgba(217, 119, 6, 0.2);
+  color: #fdba74;
+}
+
+.kb-leaderboard__name {
+  font-weight: 600;
+}
+
+.kb-you-tag {
+  margin-left: 0.5rem;
+  font-size: 0.7rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-full);
+  background-color: var(--cricket-green);
+  color: #ffffff;
+}
+
+.kb-leaderboard__points {
+  font-weight: 700;
+  color: #4ade80;
+}
+
+.kb-align-right {
+  text-align: right;
+}
