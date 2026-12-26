@@ -61,12 +61,27 @@ export function HomePage() {
 
   useEffect(() => {
     let active = true;
-    apiRequest('/api/matches')
-      .then((data) => {
-        if (active) setMatches(data.matches || []);
-      })
-      .catch(() => {
-        if (active) setMatches([]);
+    Promise.all([
+      apiRequest('/api/matches').catch(() => ({ matches: [] })),
+      apiRequest('/api/opencricket/matches?limit=6').catch(() => ({ data: [] })),
+    ])
+      .then(([localData, ocData]) => {
+        if (!active) return;
+        const localMatches = localData?.matches || [];
+        const ocMatches = (ocData?.data || []).map((m) => ({
+          _id: m.id,
+          matchId: m.id,
+          teamA: m.teams?.[0]?.name || 'Team A',
+          teamB: m.teams?.[1]?.name || 'Team B',
+          format: m.format || 'Cricket',
+          status: 'completed',
+          currentRuns: 0,
+          currentWickets: 0,
+          legalBalls: 0,
+          startTime: m.date,
+          dataSource: 'opencricket',
+        }));
+        setMatches([...localMatches, ...ocMatches]);
       })
       .finally(() => {
         if (active) setIsLoading(false);
@@ -157,8 +172,8 @@ export function HomePage() {
               />
               {upcomingMatches.length === 0 ? (
                 <EmptyState
-                  title="No upcoming fixtures scheduled"
-                  description="Configure CRICKET_API_KEY in backend/.env to sync real-world fixtures."
+                  title="No upcoming fixtures available"
+                  description="Upcoming fixtures are not included in the current OpenCricket Starter plan."
                 />
               ) : (
                 <div className="kb-home-grid">
